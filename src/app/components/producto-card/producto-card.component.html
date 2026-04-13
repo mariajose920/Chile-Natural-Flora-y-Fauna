@@ -1,0 +1,25 @@
+<div class="producto-card">
+  <div class="image-area">
+    <img [src]="producto.imagen" [alt]="producto.nombre" class="prod-img">
+  </div>
+  <div class="content">
+    <h3>{{ producto.nombre }}</h3>
+    <p class="precio">{{ producto.precio | currency:'CLP':'symbol':'1.0-0' }}</p>
+    <p class="desc">{{ producto.descripcion }}</p>
+    
+    <div class="cart-controls">
+      <div class="quantity-input">
+        <label>Cant:</label>
+        <input type="number" [(ngModel)]="cantidad" min="1" max="10">
+      </div>
+      <button 
+        class="btn-buy" 
+        [class.agregado]="agregado" 
+        (click)="agregarAlCarrito()"
+        [disabled]="agregado">
+        <span *ngIf="!agregado">Agregar al Carrito</span>
+        <span *ngIf="agregado">¡Agregado! ✓</span>
+      </button>
+    </div>
+  </div>
+</div>

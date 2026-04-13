@@ -1,0 +1,13 @@
+<div class="catalogo-container">
+  <div class="header">
+    <h1>Tienda de Suvenires Naturales</h1>
+    <p>Apoya la conservación adquiriendo nuestros productos temáticos.</p>
+  </div>
+
+  <div class="grid-productos">
+    <app-producto-card 
+      *ngFor="let producto of productos" 
+      [producto]="producto">
+    </app-producto-card>
+  </div>
+</div>
