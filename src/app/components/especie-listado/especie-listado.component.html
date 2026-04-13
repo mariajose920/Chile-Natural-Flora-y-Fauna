@@ -1,0 +1,29 @@
+<div class="listado-container">
+  <h1>Catálogo de Especies</h1>
+  
+  <div class="controles">
+    <div class="control-grupo">
+      <label for="filtro">Filtrar por:</label>
+      <select id="filtro" [(ngModel)]="filtroTipo" (change)="aplicarFiltros()">
+        <option value="Todas">Todas</option>
+        <option value="Flora">Flora</option>
+        <option value="Fauna">Fauna</option>
+      </select>
+    </div>
+
+    <div class="control-grupo">
+      <label for="orden">Ordenar por:</label>
+      <select id="orden" [(ngModel)]="orden" (change)="aplicarFiltros()">
+        <option value="nombre">Nombre (A-Z)</option>
+        <option value="categoria">Categoría</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-especies">
+    <app-especie-card 
+      *ngFor="let especie of especiesFiltradas" 
+      [especie]="especie">
+    </app-especie-card>
+  </div>
+</div>

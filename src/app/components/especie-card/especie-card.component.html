@@ -1,0 +1,12 @@
+<div class="card" [ngClass]="especie.tipo.toLowerCase()">
+  <div class="card-image">
+    <img [src]="especie.imagen" [alt]="especie.nombre" class="especie-img">
+  </div>
+  <div class="card-content">
+    <span class="badge">{{ especie.tipo }}</span>
+    <h3>{{ especie.nombre }}</h3>
+    <p class="cientifico">{{ especie.nombreCientifico }}</p>
+    <p class="descripcion">{{ especie.descripcion | slice:0:80 }}...</p>
+    <a [routerLink]="['/especie', especie.tipo.toLowerCase(), especie.id]" class="view-more">Ver Detalle</a>
+  </div>
+</div>
