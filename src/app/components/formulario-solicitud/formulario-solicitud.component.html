@@ -1,0 +1,65 @@
+<div class="form-container">
+  <h1>Contacto y Avistamientos</h1>
+  <p class="subtitle">Utiliza este formulario para informarnos sobre avistamientos o hacernos consultas.</p>
+
+  <div class="success-alert" *ngIf="enviado">
+    {{ mensajeExito }}
+    <button (click)="enviado = false">Cerrar</button>
+  </div>
+
+  <form [formGroup]="solicitudForm" (ngSubmit)="onSubmit()" *ngIf="!enviado">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="nombreCompleto">Nombre Completo</label>
+        <input type="text" id="nombreCompleto" formControlName="nombreCompleto" placeholder="Ej: Juan Pérez">
+        <small class="error" *ngIf="solicitudForm.get('nombreCompleto')?.touched && solicitudForm.get('nombreCompleto')?.invalid">
+          El nombre es obligatorio (mín. 3 caracteres).
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Correo Electrónico</label>
+        <input type="email" id="email" formControlName="email" placeholder="ejemplo@correo.cl">
+        <small class="error" *ngIf="solicitudForm.get('email')?.touched && solicitudForm.get('email')?.invalid">
+          Ingresa un correo electrónico válido.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="rut">RUT (12.345.678-9)</label>
+        <input type="text" id="rut" formControlName="rut" placeholder="12.345.678-9">
+        <small class="error" *ngIf="solicitudForm.get('rut')?.touched && solicitudForm.get('rut')?.invalid">
+          Formato de RUT inválido.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono (+56 9 12345678)</label>
+        <input type="text" id="telefono" formControlName="telefono" placeholder="+56 9 12345678">
+        <small class="error" *ngIf="solicitudForm.get('telefono')?.touched && solicitudForm.get('telefono')?.invalid">
+          Formato de teléfono inválido (+56 9 ...).
+        </small>
+      </div>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="asunto">Asunto</label>
+      <select id="asunto" formControlName="asunto">
+        <option value="">Seleccione una opción</option>
+        <option value="avistamiento">Reportar Avistamiento</option>
+        <option value="consulta">Consulta General</option>
+        <option value="sugerencia">Sugerencia</option>
+      </select>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" formControlName="mensaje" rows="5" placeholder="Cuéntanos más detalles..."></textarea>
+      <small class="error" *ngIf="solicitudForm.get('mensaje')?.touched && solicitudForm.get('mensaje')?.invalid">
+        El mensaje debe tener al menos 10 caracteres.
+      </small>
+    </div>
+
+    <button type="submit" class="btn-submit" [disabled]="solicitudForm.invalid && solicitudForm.touched">Enviar Solicitud</button>
+  </form>
+</div>
