@@ -1,0 +1,90 @@
+.home-container {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  flex: 1;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://chileestuyo.cl/wp-content/uploads/2021/10/PARQUE-NACIONAL-LA-CAMPANA.jpg') center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 4rem 2rem;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  color: var(--crema-tierra);
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  max-width: 800px;
+  margin: 0 auto 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.info-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 4rem 2rem;
+  background-color: var(--crema-tierra);
+}
+
+.info-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid var(--verde-bosque);
+}
+
+.info-card h2 {
+  color: var(--verde-bosque);
+  margin-bottom: 1rem;
+}
+
+.btn {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-block;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--verde-hoja);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--verde-bosque);
+}
+
+.btn-secondary {
+  background-color: var(--crema-tierra);
+  color: var(--verde-bosque);
+}
+
+.btn-outline {
+  border: 2px solid var(--verde-bosque);
+  color: var(--verde-bosque);
+}
+
+.btn-outline:hover {
+  background-color: var(--verde-bosque);
+  color: white;
+}

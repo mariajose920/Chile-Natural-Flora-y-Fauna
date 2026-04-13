@@ -1,0 +1,11 @@
+main {
+  min-height: calc(100vh - 120px); /* Ajuste para navbar y footer */
+}
+
+footer {
+  background-color: var(--verde-bosque);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <div class="logo">
+    <a routerLink="/">Chile Natural</a>
+  </div>
+  <ul class="nav-links">
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+    <li><a routerLink="/especies" routerLinkActive="active">Especies</a></li>
+    <li><a routerLink="/catalogo" routerLinkActive="active">Catálogo</a></li>
+    <li><a routerLink="/formulario" routerLinkActive="active">Contacto</a></li>
+    <li class="cart-item">
+      <a href="#" (click)="toggleCarrito($event)" class="cart-link" title="Ver carrito">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-badge" *ngIf="cartCounter > 0">{{ cartCounter }}</span>
+      </a>
+    </li>
+  </ul>
+
+</nav>
